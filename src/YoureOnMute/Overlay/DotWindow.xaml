@@ -1,0 +1,47 @@
+<Window x:Class="YoureOnMute.Overlay.DotWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="You're on Mute status"
+        Width="64" Height="72"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        Focusable="False" IsHitTestVisible="False">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+    <!-- Same artwork as art/source/Tray-*.svg (1024 x 1024 viewBox). -->
+    <Viewbox x:Name="DotView" Stretch="Uniform" Width="48" Height="48" HorizontalAlignment="Center">
+        <Canvas Width="1024" Height="1024">
+            <Ellipse x:Name="Disc" Canvas.Left="12" Canvas.Top="12" Width="1000" Height="1000" Fill="#4F8FF7" />
+            <Canvas>
+                <Canvas.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                        <TranslateTransform X="512" Y="490" />
+                    </TransformGroup>
+                </Canvas.RenderTransform>
+                <Rectangle Canvas.Left="-95" Canvas.Top="-250" Width="190" Height="320" RadiusX="95" RadiusY="95" Fill="White" />
+                <Path Data="M-190,-40 Q-190,190 0,190 Q190,190 190,-40" Stroke="White" StrokeThickness="64"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                <Line X1="0" Y1="190" X2="0" Y2="290" Stroke="White" StrokeThickness="64"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                <Line X1="-110" Y1="300" X2="110" Y2="300" Stroke="White" StrokeThickness="64"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            </Canvas>
+            <!-- Muted slash: a disc-coloured cut under a white stroke. -->
+            <Canvas x:Name="Slash" Visibility="Collapsed">
+                <Line x:Name="SlashCut" X1="242" Y1="242" X2="782" Y2="782" Stroke="#EE5E5E" StrokeThickness="126"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                <Line X1="242" Y1="242" X2="782" Y2="782" Stroke="White" StrokeThickness="70"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            </Canvas>
+        </Canvas>
+    </Viewbox>
+    <!-- State label under the dot (ink background, so it reads on light and dark wallpapers). -->
+    <!-- Thin light outline keeps the label's edge visible on dark wallpapers too. -->
+    <Border x:Name="LabelBorder" Margin="0,4,0,0" HorizontalAlignment="Center"
+            Background="#1C1B29" BorderBrush="#66FFFFFF" BorderThickness="1"
+            CornerRadius="6" Padding="8,1,8,3">
+        <TextBlock x:Name="StateLabel" Foreground="White" FontFamily="Segoe UI" FontWeight="Bold"
+                   FontSize="14" TextAlignment="Center" />
+    </Border>
+    </StackPanel>
+</Window>

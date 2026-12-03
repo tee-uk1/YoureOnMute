@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>You're on Mute</value></data>
+  <data name="TooltipMuted" xml:space="preserve"><value>You're on Mute: muted ({0} to unmute)</value></data>
+  <data name="TooltipLive" xml:space="preserve"><value>You're on Mute: live ({0} to mute)</value></data>
+  <data name="TooltipNoMic" xml:space="preserve"><value>You're on Mute: no microphone found</value></data>
+  <data name="MenuMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="MenuUnmute" xml:space="preserve"><value>Unmute</value></data>
+  <data name="MenuDotSize" xml:space="preserve"><value>Dot size</value></data>
+  <data name="DotSizeSmall" xml:space="preserve"><value>Small</value></data>
+  <data name="DotSizeMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="DotSizeLarge" xml:space="preserve"><value>Large</value></data>
+  <data name="MenuDotOpacity" xml:space="preserve"><value>Dot opacity when idle</value></data>
+  <data name="DotMuted" xml:space="preserve"><value>Muted</value></data>
+  <data name="DotLive" xml:space="preserve"><value>Live</value></data>
+  <data name="MenuQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} is already used by another app, so the mute hotkey isn't active. You can still mute from the tray icon.</value></data>
+</root>

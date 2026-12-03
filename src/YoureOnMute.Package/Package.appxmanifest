@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <!-- PLACEHOLDER identity: replace Name and Publisher with the values Partner Center
+       gives you when you reserve the name (Visual Studio: Publish > Associate App with the Store). -->
+  <Identity Name="10xT.YoureOnMute" Publisher="CN=10xT" Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>You're on Mute</DisplayName>
+    <PublisherDisplayName>10xT</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="You're on Mute"
+        Description="Mute your mic in every app with one key, and always see if you're live."
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Images\Wide310x150Logo.png"
+          Square71x71Logo="Images\SmallTile.png"
+          Square310x310Logo="Images\LargeTile.png" />
+        <uap:SplashScreen Image="Images\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Start with Windows. Turned on from the app (welcome screen / Settings) via the StartupTask API. -->
+        <desktop:Extension Category="windows.startupTask" Executable="YoureOnMute\YoureOnMute.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="YoureOnMuteStartup" Enabled="false" DisplayName="You're on Mute" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- runFullTrust only: changing endpoint mute doesn't capture audio, so no microphone capability. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
