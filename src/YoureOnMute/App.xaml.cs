@@ -7,6 +7,7 @@ using YoureOnMute.Audio;
 using YoureOnMute.Interop;
 using YoureOnMute.Overlay;
 using YoureOnMute.Resources;
+using YoureOnMute.Settings;
 using DrawingIcon = System.Drawing.Icon;
 
 namespace YoureOnMute;
@@ -18,6 +19,8 @@ public partial class App : Application
     private const uint HotkeyKey = 0x5A; // VK_Z
     private const string HotkeyText = "Win+Shift+Z";
 
+    private SingleInstance? _instance;
+    private AppSettings _settings = new();
     private MicController? _mic;
     private HotkeyManager? _hotkey;
     private TaskbarIcon? _tray;
@@ -31,10 +34,20 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Already running? Then this launch (for example, a click on the pinned taskbar icon) just toggles mute.
+        _instance = SingleInstance.TryClaim();
+        if (_instance is null)
+        {
+            Shutdown();
+            return;
+        }
+
+        _settings = SettingsStore.Load();
+
         _iconLiveBytes = ReadResource("Assets/Tray-Live.ico");
         _iconMutedBytes = ReadResource("Assets/Tray-Muted.ico");
 
-        _mic = new MicController();
+        _mic = new MicController { AllMics = _settings.AllMics };
         // Raised on the UI thread for mute changes made anywhere and for mics being plugged in or removed.
         _mic.StateChanged += () => UpdateUi(_mic.IsMuted);
 
@@ -43,10 +56,12 @@ public partial class App : Application
         var sizeItem = new MenuItem { Header = Strings.MenuDotSize };
         foreach (var (size, label) in new[] { (DotSize.Small, Strings.DotSizeSmall), (DotSize.Medium, Strings.DotSizeMedium), (DotSize.Large, Strings.DotSizeLarge) })
         {
-            var item = new MenuItem { Header = label, IsCheckable = true, IsChecked = size == DotSize.Medium, Tag = size };
+            var item = new MenuItem { Header = label, IsCheckable = true, IsChecked = size == _settings.DotSize, Tag = size };
             item.Click += (_, _) =>
             {
                 _dot?.SetSize(size);
+                _settings.DotSize = size;
+                SettingsStore.Save(_settings);
                 foreach (MenuItem other in sizeItem.Items) other.IsChecked = (DotSize)other.Tag == size;
             };
             sizeItem.Items.Add(item);
@@ -54,10 +69,12 @@ public partial class App : Application
         var opacityItem = new MenuItem { Header = Strings.MenuDotOpacity };
         foreach (var opacity in new[] { 0.75, 0.6, 0.45 })
         {
-            var item = new MenuItem { Header = $"{opacity:P0}", IsCheckable = true, IsChecked = opacity == DotWindow.DefaultIdleOpacity, Tag = opacity };
+            var item = new MenuItem { Header = $"{opacity:P0}", IsCheckable = true, IsChecked = Math.Abs(opacity - _settings.DotIdleOpacity) < 0.001, Tag = opacity };
             item.Click += (_, _) =>
             {
                 _dot?.SetIdleOpacity(opacity);
+                _settings.DotIdleOpacity = opacity;
+                SettingsStore.Save(_settings);
                 foreach (MenuItem other in opacityItem.Items) other.IsChecked = (double)other.Tag == opacity;
             };
             opacityItem.Items.Add(item);
@@ -77,6 +94,8 @@ public partial class App : Application
         _tray.ForceCreate(enablesEfficiencyMode: false);
 
         _dot = new DotWindow();
+        _dot.SetSize(_settings.DotSize);
+        _dot.SetIdleOpacity(_settings.DotIdleOpacity);
         _dot.Show();
 
         // Show the real OS state straight away (it may be muted from a previous run or another app).
@@ -88,6 +107,9 @@ public partial class App : Application
         {
             MessageBox.Show(string.Format(Strings.HotkeyTaken, HotkeyText), Strings.AppName, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
+
+        // Later launches signal us to toggle.
+        _instance.Listen(() => Dispatcher.BeginInvoke(Toggle));
     }
 
     private void Toggle()
@@ -135,6 +157,7 @@ public partial class App : Application
         _dot?.Close();
         _tray?.Dispose();
         _mic?.Dispose();
+        _instance?.Dispose();
         base.OnExit(e);
     }
 
